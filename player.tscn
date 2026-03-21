@@ -78,7 +78,7 @@ _data = {
 &"up": SubResource("Animation_1mx5g")
 }
 
-[node name="Player" type="Area2D"]
+[node name="Player" type="Area2D" groups=["player"]]
 script = ExtResource("1_26y8w")
 
 [node name="Sprite2d" type="Sprite2D" parent="."]

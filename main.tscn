@@ -1,8 +1,21 @@
-[gd_scene load_steps=6 format=3 uid="uid://nnjkpa1rm758"]
+[gd_scene load_steps=20 format=3 uid="uid://nnjkpa1rm758"]
 
 [ext_resource type="Script" uid="uid://bps2npa2uduxr" path="res://Main.gd" id="1_1j54n"]
+[ext_resource type="Script" uid="uid://bum2ijc43mf0x" path="res://canvas_layer.gd" id="2_7mycd"]
 [ext_resource type="PackedScene" uid="uid://b0wysm6c2nqgj" path="res://player.tscn" id="2_ia34y"]
+[ext_resource type="Texture2D" uid="uid://bf8bxnu0huryg" path="res://icon.svg" id="3_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://nl3ieccv5el1" path="res://assets/PinClipart.com_murder-clip-art_5376441.webp" id="3_272bh"]
 [ext_resource type="Texture2D" uid="uid://cibcntstf71xs" path="res://assets/sokoban_tilesheet.png" id="3_nuk7a"]
+[ext_resource type="PackedScene" uid="uid://wefpmw8lflhh" path="res://enemy.tscn" id="5_lquwl"]
+[ext_resource type="Script" uid="uid://ci4mxjmbgvfpr" path="res://frog.gd" id="6_2cqfq"]
+[ext_resource type="Texture2D" uid="uid://dfcjv27o3naed" path="res://assets/pixel-art-sea-coast-landscape-260nw-2188304515.jpg" id="7_efxa6"]
+[ext_resource type="FontFile" uid="uid://bo6suvtandu4k" path="res://assets/ARCADECLASSIC.TTF" id="8_efxa6"]
+[ext_resource type="Texture2D" uid="uid://bdfbxv78t0dvs" path="res://assets/Untitled (2).png" id="9_efxa6"]
+[ext_resource type="Texture2D" uid="uid://b0nisq77cmwvl" path="res://assets/Untitled (3).png" id="10_dg77c"]
+[ext_resource type="Texture2D" uid="uid://d3y2wqitn8i6w" path="res://assets/5bd170bb4655992be36d6034b35224fd.jpg" id="11_ycdy4"]
+[ext_resource type="FontFile" uid="uid://di4xw6a3ao3g" path="res://assets/Pixel Game.otf" id="12_w48qg"]
+[ext_resource type="AudioStream" uid="uid://byqdy1k6dum3l" path="res://assets/Kevin MacLeod - Itty Bitty 8 Bit  NO COPYRIGHT 8-bit Music.mp3" id="14_w48qg"]
+[ext_resource type="PackedScene" uid="uid://r15ivtfxj6oa" path="res://frog.tscn" id="15_vivmo"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_r7s07"]
 texture = ExtResource("3_nuk7a")
@@ -73,6 +86,7 @@ texture_region_size = Vector2i(64, 64)
 4:6/0 = 0
 5:6/0 = 0
 6:6/0 = 0
+6:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
 7:6/0 = 0
 8:6/0 = 0
 9:6/0 = 0
@@ -93,21 +107,254 @@ texture_region_size = Vector2i(64, 64)
 11:7/0 = 0
 12:7/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lquwl"]
+texture = ExtResource("3_1bvp3")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
 [sub_resource type="TileSet" id="TileSet_8q7wt"]
 tile_size = Vector2i(64, 64)
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_r7s07")
+sources/1 = SubResource("TileSetAtlasSource_lquwl")
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_1j54n")
 
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = -1301.0
+offset_top = -74.0
+offset_right = 1998.0
+offset_bottom = 1006.0
+color = Color(0, 0, 0, 1)
+
 [node name="TileMap" type="TileMap" parent="."]
+position = Vector2(77, -11)
 tile_set = SubResource("TileSet_8q7wt")
 format = 2
-layer_0/name = "floor"
-layer_0/tile_data = PackedInt32Array(0, 786432, 6, 65536, 786432, 6, 131072, 786432, 6, 196608, 786432, 6, 262144, 786432, 6, 327680, 786432, 6, 393216, 786432, 6, 458752, 786432, 6, 524288, 786432, 6, 589824, 786432, 6, 1, 786432, 6, 65537, 786432, 6, 131073, 786432, 6, 196609, 786432, 6, 262145, 786432, 6, 327681, 786432, 6, 393217, 786432, 6, 458753, 786432, 6, 524289, 786432, 6, 589825, 786432, 6, 2, 786432, 6, 65538, 786432, 6, 131074, 786432, 6, 196610, 786432, 6, 262146, 786432, 6, 327682, 786432, 6, 393218, 786432, 6, 458754, 786432, 6, 524290, 786432, 6, 589826, 786432, 6, 3, 786432, 6, 65539, 786432, 6, 131075, 786432, 6, 196611, 786432, 6, 262147, 786432, 6, 327683, 786432, 6, 393219, 786432, 6, 458755, 786432, 6, 524291, 786432, 6, 589827, 786432, 6, 4, 786432, 6, 65540, 786432, 6, 131076, 786432, 6, 196612, 786432, 6, 262148, 786432, 6, 327684, 786432, 6, 393220, 786432, 6, 458756, 786432, 6, 524292, 786432, 6, 589828, 786432, 6, 5, 786432, 6, 65541, 786432, 6, 131077, 786432, 6, 196613, 786432, 6, 262149, 786432, 6, 327685, 786432, 6, 393221, 786432, 6, 458757, 786432, 6, 524293, 786432, 6, 589829, 786432, 6, 6, 786432, 6, 65542, 786432, 6, 131078, 786432, 6, 196614, 786432, 6, 262150, 786432, 6, 327686, 786432, 6, 393222, 786432, 6, 458758, 786432, 6, 524294, 786432, 6, 589830, 786432, 6, 7, 786432, 6, 65543, 786432, 6, 131079, 786432, 6, 196615, 786432, 6, 262151, 786432, 6, 327687, 786432, 6, 393223, 786432, 6, 458759, 786432, 6, 524295, 786432, 6, 589831, 786432, 6, 8, 786432, 6, 65544, 786432, 6, 131080, 786432, 6, 196616, 786432, 6, 262152, 786432, 6, 327688, 786432, 6, 393224, 786432, 6, 458760, 786432, 6, 524296, 786432, 6, 589832, 786432, 6, 9, 786432, 6, 65545, 786432, 6, 131081, 786432, 6, 196617, 786432, 6, 262153, 786432, 6, 327689, 786432, 6, 393225, 786432, 6, 458761, 786432, 6, 524297, 786432, 6, 589833, 786432, 6, 10, 786432, 6, 65546, 786432, 6, 131082, 786432, 6, 196618, 786432, 6, 262154, 786432, 6, 327690, 786432, 6, 393226, 786432, 6, 458762, 786432, 6, 524298, 786432, 6, 589834, 786432, 6, 11, 786432, 6, 65547, 786432, 6, 131083, 786432, 6, 196619, 786432, 6, 262155, 786432, 6, 327691, 786432, 6, 393227, 786432, 6, 458763, 786432, 6, 524299, 786432, 6, 589835, 786432, 6, 12, 786432, 6, 65548, 786432, 6, 131084, 786432, 6, 196620, 786432, 6, 262156, 786432, 6, 327692, 786432, 6, 393228, 786432, 6, 458764, 786432, 6, 524300, 786432, 6, 589836, 786432, 6, 13, 786432, 6, 65549, 786432, 6, 131085, 786432, 6, 196621, 786432, 6, 262157, 786432, 6, 327693, 786432, 6, 393229, 786432, 6, 458765, 786432, 6, 524301, 786432, 6, 589837, 786432, 6, 14, 786432, 6, 65550, 786432, 6, 131086, 786432, 6, 196622, 786432, 6, 262158, 786432, 6, 327694, 786432, 6, 393230, 786432, 6, 458766, 786432, 6, 524302, 786432, 6, 589838, 786432, 6, 15, 786432, 6, 65551, 786432, 6, 131087, 786432, 6, 196623, 786432, 6, 262159, 786432, 6, 327695, 786432, 6, 393231, 786432, 6, 458767, 786432, 6, 524303, 786432, 6, 589839, 786432, 6, 16, 786432, 6, 65552, 786432, 6, 131088, 786432, 6, 196624, 786432, 6, 262160, 786432, 6, 327696, 786432, 6, 393232, 786432, 6, 458768, 786432, 6, 524304, 786432, 6, 589840, 786432, 6, 17, 786432, 6, 65553, 786432, 6, 131089, 786432, 6, 196625, 786432, 6, 262161, 786432, 6, 327697, 786432, 6, 393233, 786432, 6, 458769, 786432, 6, 524305, 786432, 6, 589841, 786432, 6)
+layer_0/name = "floor2"
+layer_0/tile_data = PackedInt32Array(0, 786432, 6, 65536, 786432, 6, 131072, 786432, 6, 196608, 786432, 6, 262144, 786432, 6, 327680, 786432, 6, 393216, 786432, 6, 458752, 786432, 6, 524288, 786432, 6, 589824, 786432, 6, 1, 786432, 6, 589825, 786432, 6, 2, 786432, 6, 589826, 786432, 6, 3, 786432, 6, 589827, 786432, 6, 4, 786432, 6, 589828, 786432, 6, 5, 786432, 6, 393221, 786432, 6, 589829, 786432, 6, 6, 786432, 6, 393222, 786432, 6, 589830, 786432, 6, 7, 786432, 6, 65543, 786432, 6, 131079, 786432, 6, 196615, 786432, 6, 393223, 786432, 6, 458759, 786432, 6, 524295, 786432, 6, 589831, 786432, 6, 8, 786432, 6, 196616, 786432, 6, 393224, 786432, 6, 589832, 786432, 6, 9, 786432, 6, 196617, 786432, 6, 393225, 786432, 6, 589833, 786432, 6, 10, 786432, 6, 589834, 786432, 6, 11, 786432, 6, 589835, 786432, 6, 12, 786432, 6, 589836, 786432, 6, 13, 786432, 6, 262157, 786432, 6, 589837, 786432, 6, 65537, 786432, 6, 131073, 786432, 6, 196609, 786432, 6, 262145, 786432, 6, 327681, 786432, 6, 393217, 786432, 6, 458753, 786432, 6, 524289, 786432, 6, 65538, 786432, 6, 131074, 786432, 6, 196610, 786432, 6, 262146, 786432, 6, 327682, 786432, 6, 393218, 786432, 6, 458754, 786432, 6, 524290, 786432, 6, 65539, 786432, 6, 131075, 786432, 6, 196611, 786432, 6, 262147, 786432, 6, 327683, 786432, 6, 393219, 786432, 6, 458755, 786432, 6, 524291, 786432, 6, 65540, 786432, 6, 131076, 786432, 6, 196612, 786432, 6, 262148, 786432, 6, 327684, 786432, 6, 393220, 786432, 6, 458756, 786432, 6, 524292, 786432, 6, 65541, 786432, 6, 131077, 786432, 6, 196613, 786432, 6, 262149, 786432, 6, 327685, 786432, 6, 458757, 786432, 6, 524293, 786432, 6, 65542, 786432, 6, 131078, 786432, 6, 196614, 786432, 6, 262150, 786432, 6, 327686, 786432, 6, 458758, 786432, 6, 524294, 786432, 6, 262151, 786432, 6, 327687, 786432, 6, 65544, 786432, 6, 131080, 786432, 6, 262152, 786432, 6, 327688, 786432, 6, 458760, 786432, 6, 524296, 786432, 6, 65545, 786432, 6, 131081, 786432, 6, 262153, 786432, 6, 327689, 786432, 6, 458761, 786432, 6, 524297, 786432, 6, 65546, 786432, 6, 131082, 786432, 6, 196618, 786432, 6, 262154, 786432, 6, 327690, 786432, 6, 393226, 786432, 6, 458762, 786432, 6, 524298, 786432, 6, 65547, 786432, 6, 131083, 786432, 6, 196619, 786432, 6, 262155, 786432, 6, 327691, 786432, 6, 393227, 786432, 6, 458763, 786432, 6, 524299, 786432, 6, 65548, 786432, 6, 131084, 786432, 6, 196620, 786432, 6, 262156, 786432, 6, 327692, 786432, 6, 393228, 786432, 6, 458764, 786432, 6, 524300, 786432, 6, 65549, 786432, 6, 131085, 786432, 6, 196621, 786432, 6, 327693, 786432, 6, 393229, 786432, 6, 458765, 786432, 6, 524301, 786432, 6, 655360, 786432, 6, 655361, 786432, 6, 655362, 786432, 6, 655363, 786432, 6, 655364, 786432, 6, 655365, 786432, 6, 655366, 786432, 6, 655367, 786432, 6, 655368, 786432, 6, 655369, 786432, 6, 655373, 786432, 6, 655372, 786432, 6, 655371, 786432, 6, 655370, 786432, 6, 720907, 786432, 6, 720908, 786432, 6, 720909, 786432, 6, 720906, 786432, 6, 720905, 786432, 6, 720904, 786432, 6, 720903, 786432, 6, 720902, 786432, 6, 720901, 786432, 6, 720900, 786432, 6, 720899, 786432, 6, 720898, 786432, 6, 720897, 786432, 6, 720896, 786432, 6, 786432, 786432, 6, 786433, 786432, 6, 786434, 786432, 6, 786435, 786432, 6, 786436, 786432, 6, 786437, 786432, 6, 786438, 786432, 6, 786439, 786432, 6, 786440, 786432, 6, 786441, 786432, 6, 786442, 786432, 6, 786443, 786432, 6, 786444, 786432, 6, 786445, 786432, 6, -131050, 720896, 2)
 layer_1/name = "walls"
-layer_1/tile_data = PackedInt32Array(0, 262144, 0, 1, 262144, 0, 2, 262144, 0, 3, 262144, 0, 4, 262144, 0, 5, 262144, 0, 6, 262144, 0, 7, 262144, 0, 8, 262144, 0, 9, 262144, 0, 10, 262144, 0, 11, 262144, 0, 12, 262144, 0, 13, 262144, 0, 14, 262144, 0, 15, 262144, 0, 16, 262144, 0, 17, 262144, 0, 65553, 262144, 0, 131089, 262144, 0, 196625, 262144, 0, 262161, 262144, 0, 327697, 262144, 0, 393233, 262144, 0, 458769, 262144, 0, 524305, 262144, 0, 589841, 262144, 0, 589824, 262144, 0, 589825, 262144, 0, 589826, 262144, 0, 589827, 262144, 0, 589828, 262144, 0, 589829, 262144, 0, 589830, 262144, 0, 589831, 262144, 0, 589832, 262144, 0, 589833, 262144, 0, 589834, 262144, 0, 589835, 262144, 0, 589836, 262144, 0, 589837, 262144, 0, 589838, 262144, 0, 589839, 262144, 0, 589840, 262144, 0, 65536, 262144, 0, 131072, 262144, 0, 196608, 262144, 0, 262144, 262144, 0, 327680, 262144, 0, 393216, 262144, 0, 458752, 262144, 0, 524288, 262144, 0, 65543, 262144, 0, 131079, 262144, 0, 196615, 262144, 0, 196616, 262144, 0, 196617, 262144, 0, 393221, 262144, 0, 393222, 262144, 0, 393223, 262144, 0, 393224, 262144, 0, 393225, 262144, 0, 458759, 262144, 0, 524295, 262144, 0, 262157, 262144, 0, 262158, 262144, 0, 262159, 262144, 0, 262160, 262144, 0)
+layer_1/tile_data = PackedInt32Array(-1, 262144, 0, 65535, 262144, 0, 131071, 262144, 0, 196607, 262144, 0, 262143, 262144, 0, 327679, 262144, 0, 393215, 262144, 0, 458751, 262144, 0, 524287, 262144, 0, 589823, 262144, 0, 655359, 262144, 0, 720895, 262144, 0, 786431, 262144, 0, 851967, 262144, 0, -65536, 262144, 0, -65535, 262144, 0, -65534, 262144, 0, -65533, 262144, 0, -65532, 262144, 0, -65531, 262144, 0, -65530, 262144, 0, -65529, 262144, 0, -65528, 262144, 0, -65527, 262144, 0, -65526, 262144, 0, -65525, 262144, 0, -65524, 262144, 0, -65523, 262144, 0, -65522, 262144, 0, 14, 262144, 0, 65550, 262144, 0, 131086, 262144, 0, 196622, 262144, 0, 262158, 262144, 0, 327694, 262144, 0, 393230, 262144, 0, 458766, 262144, 0, 524302, 262144, 0, 589838, 262144, 0, 655374, 262144, 0, 720910, 262144, 0, 786446, 262144, 0, 917503, 262144, 0, 851968, 262144, 0, 851969, 262144, 0, 851970, 262144, 0, 851971, 262144, 0, 851972, 262144, 0, 851973, 262144, 0, 851974, 262144, 0, 851975, 262144, 0, 851976, 262144, 0, 851977, 262144, 0, 851978, 262144, 0, 851979, 262144, 0, 851980, 262144, 0, 851981, 262144, 0, 851982, 262144, 0)
 
 [node name="Player" parent="." instance=ExtResource("2_ia34y")]
-position = Vector2(350, 251)
+position = Vector2(373, 254)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(526, 403)
+zoom = Vector2(0.9, 0.9)
+
+[node name="frog" parent="." instance=ExtResource("15_vivmo")]
+position = Vector2(467, 480)
+script = ExtResource("6_2cqfq")
+
+[node name="enemy" parent="." instance=ExtResource("5_lquwl")]
+position = Vector2(311, 483)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+script = ExtResource("2_7mycd")
+
+[node name="FrogCounterLabel" type="Label" parent="CanvasLayer"]
+offset_left = 438.0
+offset_top = 65.0
+offset_right = 548.0
+offset_bottom = 106.0
+theme_override_fonts/font = ExtResource("8_efxa6")
+theme_override_font_sizes/font_size = 30
+text = "Frogs: 0"
+metadata/_edit_use_anchors_ = true
+
+[node name="TimerLabel" type="Label" parent="CanvasLayer"]
+anchors_preset = -1
+anchor_right = 0.00589289
+anchor_bottom = 0.110769235
+offset_left = 884.0
+offset_top = 67.0
+offset_right = 883.68
+offset_bottom = 85.95999
+theme_override_fonts/font = ExtResource("8_efxa6")
+theme_override_font_sizes/font_size = 30
+metadata/_edit_use_anchors_ = true
+
+[node name="StartScreen" type="Control" parent="CanvasLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PixelArtSeaCoastLandscape260Nw2188304515" type="Sprite2D" parent="CanvasLayer/StartScreen"]
+position = Vector2(907.5, 289)
+scale = Vector2(4.426587, 4.8108106)
+texture = ExtResource("7_efxa6")
+
+[node name="StartButton" type="Button" parent="CanvasLayer/StartScreen"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 154.0
+offset_top = 180.0
+offset_right = 339.0
+offset_bottom = 285.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("8_efxa6")
+theme_override_font_sizes/font_size = 50
+text = "Start"
+
+[node name="TitleLabel" type="Label" parent="CanvasLayer/StartScreen"]
+layout_mode = 0
+offset_left = 305.0
+offset_top = 14.0
+offset_right = 923.0
+offset_bottom = 124.0
+theme_override_colors/font_color = Color(1, 0.35686275, 0.1254902, 1)
+theme_override_fonts/font = ExtResource("8_efxa6")
+theme_override_font_sizes/font_size = 100
+text = "Freaky Frocs"
+
+[node name="InstructionButton" type="Button" parent="CanvasLayer/StartScreen"]
+layout_mode = 0
+offset_left = 839.0
+offset_top = 180.0
+offset_right = 1177.0
+offset_bottom = 287.0
+theme_override_fonts/font = ExtResource("8_efxa6")
+theme_override_font_sizes/font_size = 50
+text = "Instructions
+"
+
+[node name="Untitled(2)" type="Sprite2D" parent="CanvasLayer/StartScreen"]
+position = Vector2(999, 646)
+scale = Vector2(0.66249996, 0.75)
+texture = ExtResource("9_efxa6")
+
+[node name="Untitled(3)" type="Sprite2D" parent="CanvasLayer/StartScreen"]
+position = Vector2(305, 601)
+scale = Vector2(0.89375, 0.94375)
+texture = ExtResource("10_dg77c")
+
+[node name="InstructionScreen" type="Control" parent="CanvasLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="5Bd170Bb4655992Be36d6034b35224Fd" type="Sprite2D" parent="CanvasLayer/InstructionScreen"]
+position = Vector2(1029.0001, 419.00003)
+scale = Vector2(3.50922, 2.8662786)
+texture = ExtResource("11_ycdy4")
+
+[node name="InstructionText" type="Label" parent="CanvasLayer/InstructionScreen"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 4.48
+anchor_bottom = 2.181
+offset_left = 77.0
+offset_top = 14.0
+offset_right = 1125.8
+offset_bottom = 638.76
+theme_override_colors/font_color = Color(0.080783345, 0.080783345, 0.080783345, 1)
+theme_override_fonts/font = ExtResource("12_w48qg")
+theme_override_font_sizes/font_size = 60
+text = "HOW TO PLAY
+
+• Use arrow keys or WASD to move your character
+• Step only on safe tiles
+• Avoid crocodile tiles
+• Collect frogs from the grid
+
+GOAL:
+Rescue as many frogs as possible before 
+time runs out!"
+
+[node name="BackButton" type="Button" parent="CanvasLayer/InstructionScreen"]
+layout_mode = 0
+offset_left = 839.0
+offset_top = 644.0
+offset_right = 1194.0
+offset_bottom = 729.0
+theme_override_fonts/font = ExtResource("8_efxa6")
+theme_override_font_sizes/font_size = 40
+text = "Back"
+
+[node name="EndScreen" type="Control" parent="CanvasLayer"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 839.0
+offset_top = 14.0
+offset_right = 879.0
+offset_bottom = 54.0
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/EndScreen"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -3.3360002
+anchor_top = 7.656
+anchor_right = -3.3360002
+anchor_bottom = 7.656
+offset_left = -705.56
+offset_top = -394.24
+offset_right = 1868.44
+offset_bottom = 811.76
+color = Color(0.003921569, 0, 0.53333336, 0.9764706)
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/EndScreen"]
+layout_mode = 0
+offset_left = -819.0
+offset_top = 151.0
+offset_right = -236.0
+offset_bottom = 495.0
+texture = ExtResource("3_272bh")
+
+[node name="Game Over" type="Label" parent="CanvasLayer/EndScreen"]
+layout_mode = 0
+offset_left = -389.0
+offset_right = 157.0
+offset_bottom = 92.0
+theme_override_fonts/font = ExtResource("8_efxa6")
+theme_override_font_sizes/font_size = 90
+text = "GAME OVER"
+
+[node name="Frog Count" type="Label" parent="CanvasLayer/EndScreen"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -16.116001
+anchor_top = 4.3440003
+anchor_right = -0.344
+anchor_bottom = 8.465
+offset_left = 253.64001
+offset_top = 424.24
+offset_right = 28.76
+offset_bottom = 351.4
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("8_efxa6")
+theme_override_font_sizes/font_size = 80
+text = "Frog Count"
+
+[node name="PlayButton" type="Button" parent="CanvasLayer/EndScreen"]
+layout_mode = 0
+offset_left = -12.0
+offset_top = 273.0
+offset_right = 402.0
+offset_bottom = 389.0
+theme_override_colors/font_color = Color(1, 0.8220175, 0.8532154, 1)
+theme_override_colors/icon_hover_color = Color(0.7199278, 0.90383923, 0.36934048, 1)
+theme_override_fonts/font = ExtResource("8_efxa6")
+theme_override_font_sizes/font_size = 80
+text = "Play Again
+"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("14_w48qg")
+autoplay = true
+
+[node name="KevinMacLeodIttyBitty8BitNoCopyright8BitMusic" type="AudioStreamPlayer" parent="AudioStreamPlayer2D"]
+stream = ExtResource("14_w48qg")
+
+[connection signal="frog_zero" from="Player" to="CanvasLayer" method="set_frog_zero"]
+[connection signal="get_frog" from="Player" to="CanvasLayer" method="player_get_frog"]
